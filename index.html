@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070b" />
+  <title>DALEBI AUTO GAMER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <button class="icon-btn mobile-only" id="menuBtn" aria-label="Open navigation">☰</button>
+    <div class="brand">
+      <div class="brand-mark">D</div>
+      <div><strong>DALEBI</strong><span>AUTO GAMER · created by Hillar Tech</span></div>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill" id="syncStatus">Local mode</span>
+      <button class="primary-btn small" data-go="add">+ Add game</button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <nav id="mainNav" aria-label="Main navigation">
+      <button data-view="home" class="active"><span>⌂</span>Home</button>
+      <button data-view="add"><span>＋</span>Add Game</button>
+      <button data-view="games"><span>▦</span>My Games</button>
+      <button data-view="auto"><span>◎</span>Auto Player</button>
+      <button data-view="rewards"><span>◆</span>Reward Tracker</button>
+      <button data-view="history"><span>◷</span>History</button>
+      <button data-view="settings"><span>⚙</span>Settings</button>
+    </nav>
+    <div class="sidebar-card">
+      <strong>Fair-play guard</strong>
+      <p>Automation only runs after you confirm the game and reward platform permit it.</p>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="shell">
+    <section class="view active" id="view-home">
+      <div class="hero panel">
+        <div>
+          <p class="eyebrow">INTELLIGENT GAME-TESTING COMPANION</p>
+          <h1>Play smarter.<br><span>Track every milestone.</span></h1>
+          <p class="muted">Import legitimate offers, preserve attribution links, manage installations, record manual sessions and run permitted automation from one dashboard.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" data-go="add">Import an offer</button>
+            <button class="ghost-btn" data-go="games">Open my games</button>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true"><div class="orbit-core">▶</div></div>
+      </div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="two-col">
+        <article class="panel">
+          <div class="panel-head"><h2>Active games</h2><button class="text-btn" data-go="games">View all</button></div>
+          <div id="activeGames" class="stack"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h2>Recent activity</h2><button class="text-btn" data-go="history">History</button></div>
+          <div id="recentActivity" class="stack"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-add">
+      <div class="page-title"><p class="eyebrow">OFFER IMPORT</p><h1>Add a game</h1><p>Paste a reward-platform offer or scan its QR code. DALEBI preserves the original tracking URL and never claims attribution without platform confirmation.</p></div>
+      <div class="two-col align-start">
+        <form class="panel form" id="addGameForm">
+          <label>Offer URL
+            <div class="inline-field">
+              <input id="offerUrl" type="url" placeholder="https://…" autocomplete="off" />
+              <button type="button" class="ghost-btn" id="scanQrBtn">Scan QR</button>
+            </div>
+          </label>
+          <div class="notice" id="importNotice">Paste a Freecash, Mistplay, Testerup or other legitimate offer link to detect what is possible.</div>
+          <div class="form-grid">
+            <label>Game name<input id="gameName" required placeholder="e.g. Coin Master" /></label>
+            <label>Reward platform
+              <select id="platform">
+                <option>Freecash</option><option>Mistplay</option><option>Testerup</option>
+                <option>Swagbucks</option><option>InboxDollars</option><option>Other</option>
+              </select>
+            </label>
+            <label>Android package name<input id="packageName" placeholder="com.example.game" /></label>
+            <label>Current level<input id="currentLevel" placeholder="Optional" /></label>
+          </div>
+          <label>Official store URL<input id="storeUrl" type="url" placeholder="https://play.google.com/store/apps/details?id=…" /></label>
+          <label>Game icon URL<input id="iconUrl" type="url" placeholder="Optional image URL" /></label>
+          <label>Milestones <span class="hint">One per line: title | reward</span>
+            <textarea id="milestones" rows="5" placeholder="Reach level 5 | 100 coins&#10;Reach level 15 | 500 coins"></textarea>
+          </label>
+          <label>Notes<textarea id="gameNotes" rows="3" placeholder="Requirements, deadline or personal notes"></textarea></label>
+          <button class="primary-btn wide" type="submit">Save game</button>
+        </form>
+        <article class="panel">
+          <h2>Import preview</h2>
+          <div id="importPreview" class="preview-empty">No offer analysed yet.</div>
+          <hr>
+          <h3>Attribution safety</h3>
+          <ul class="check-list">
+            <li>Original offer URL is stored unchanged.</li>
+            <li>Store links open externally.</li>
+            <li>No silent APK installation.</li>
+            <li>Reward status remains unconfirmed until you verify it on the platform.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-games">
+      <div class="page-title row-title">
+        <div><p class="eyebrow">LIBRARY</p><h1>My Games</h1><p>Manage installations, manual sessions, levels, notes and milestones.</p></div>
+        <button class="primary-btn" data-go="add">+ Add game</button>
+      </div>
+      <div class="toolbar panel">
+        <input id="gameSearch" type="search" placeholder="Search games or platforms…" />
+        <select id="gameFilter">
+          <option value="all">All games</option><option value="installed">Installed</option>
+          <option value="not-installed">Not installed</option><option value="active">Active</option>
+          <option value="completed">Completed</option>
+        </select>
+        <button class="ghost-btn" id="refreshInstalledBtn">Refresh install status</button>
+      </div>
+      <div id="gamesGrid" class="games-grid"></div>
+    </section>
+
+    <section class="view" id="view-auto">
+      <div class="page-title"><p class="eyebrow">PERMITTED AUTOMATION</p><h1>Auto Player</h1><p>AI vision and gesture automation are provider/native-service features. This build validates permission and strategy safety before any action is sent to Android.</p></div>
+      <div class="two-col align-start">
+        <article class="panel form">
+          <label>Game<select id="autoGame"></select></label>
+          <label>Execution environment
+            <select id="autoEnvironment">
+              <option value="local">Local Android</option>
+              <option value="cloud">Cloud Android — external provider required</option>
+            </select>
+          </label>
+          <label>Strategy
+            <select id="autoStrategy">
+              <option value="observe">Observe only — no taps</option>
+              <option value="tap-sequence">Approved tap sequence</option>
+              <option value="ai-vision">AI vision provider — configure in Settings</option>
+            </select>
+          </label>
+          <label>Tap sequence JSON <span class="hint">Percent coordinates; used only for approved tap sequence</span>
+            <textarea id="tapSequence" rows="7">[
+  {"type":"tap","x":50,"y":78,"waitMs":1200},
+  {"type":"swipe","x1":50,"y1":72,"x2":50,"y2":38,"durationMs":450,"waitMs":1500}
+]</textarea>
+          </label>
+          <div class="permission-box">
+            <label class="check"><input type="checkbox" id="permitPlatform"> The reward platform permits automated gameplay for this offer.</label>
+            <label class="check"><input type="checkbox" id="permitGame"> The game permits this automation and it does not bypass anti-cheat or human checks.</label>
+            <label class="check"><input type="checkbox" id="permitSupervision"> I will supervise the session and stop it if a verification or warning appears.</label>
+          </div>
+          <div class="button-row">
+            <button class="primary-btn" id="autoStartBtn">Start</button>
+            <button class="ghost-btn" id="autoPauseBtn">Pause</button>
+            <button class="ghost-btn" id="autoResumeBtn">Resume</button>
+            <button class="danger-btn" id="autoStopBtn">Stop</button>
+          </div>
+          <button class="text-btn" id="accessibilityBtn">Open Android Accessibility settings</button>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h2>Live activity monitor</h2><span class="status-pill" id="autoStatus">Idle</span></div>
+          <div class="monitor" id="autoMonitor"></div>
+          <div class="notice warning">DALEBI does not fabricate gameplay, levels, milestones or rewards. Cloud Android remains unavailable until a real virtual-device provider is connected.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-rewards">
+      <div class="page-title"><p class="eyebrow">MILESTONES</p><h1>Reward Tracker</h1><p>Track what is available, completed, pending, platform-confirmed and credited. Only the reward platform can confirm credit.</p></div>
+      <div class="stats-grid compact" id="rewardStats"></div>
+      <div class="panel"><div id="rewardList" class="stack"></div></div>
+    </section>
+
+    <section class="view" id="view-history">
+      <div class="page-title row-title">
+        <div><p class="eyebrow">AUDIT TRAIL</p><h1>History</h1><p>Imports, launches, sessions, progress and reward-status changes.</p></div>
+        <button class="ghost-btn" id="clearHistoryBtn">Clear history</button>
+      </div>
+      <div class="panel"><div id="historyList" class="stack"></div></div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="page-title"><p class="eyebrow">CONTROL CENTRE</p><h1>Settings</h1><p>Local persistence is always on. Cloud sync and AI vision require your own provider endpoints.</p></div>
+      <div class="two-col align-start">
+        <form class="panel form" id="settingsForm">
+          <h2>Providers</h2>
+          <label>Cloud sync endpoint<input id="cloudEndpoint" type="url" placeholder="https://your-api.example.com/dalebi/sync" /></label>
+          <label>AI vision endpoint<input id="visionEndpoint" type="url" placeholder="https://your-api.example.com/vision/analyse" /></label>
+          <label>Cloud Android provider endpoint<input id="cloudAndroidEndpoint" type="url" placeholder="https://provider.example.com/sessions" /></label>
+          <p class="hint">API secrets belong in your backend or Android secure storage — never hard-code them into this web bundle.</p>
+          <button class="primary-btn" type="submit">Save settings</button>
+          <button class="ghost-btn" type="button" id="syncNowBtn">Sync now</button>
+        </form>
+        <article class="panel form">
+          <h2>Your data</h2>
+          <button class="ghost-btn" id="exportBtn">Export backup JSON</button>
+          <label class="file-label">Import backup JSON<input id="importFile" type="file" accept="application/json"></label>
+          <hr>
+          <h3>Safety rules</h3>
+          <ul class="check-list">
+            <li>Deleting an offer URL never deletes progress.</li>
+            <li>Unknown APK files are never installed.</li>
+            <li>Automation stops when permission checks fail.</li>
+            <li>Reward credit is never invented.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation">
+    <button data-view="home" class="active">⌂<span>Home</span></button>
+    <button data-view="add">＋<span>Add</span></button>
+    <button data-view="games">▦<span>Games</span></button>
+    <button data-view="auto">◎<span>Auto</span></button>
+    <button data-view="rewards">◆<span>Rewards</span></button>
+  </nav>
+
+  <dialog id="qrDialog">
+    <div class="dialog-head"><h2>Scan offer QR code</h2><button class="icon-btn" id="closeQrBtn">×</button></div>
+    <video id="qrVideo" playsinline muted></video>
+    <p class="muted" id="qrStatus">Camera permission is required. If QR detection is unsupported, paste the link instead.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
